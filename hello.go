@@ -13,6 +13,10 @@ func Hello(name string, language string) string {
 		return "สวัสดี, " + name
 	}
 
+	if language == "Spainsh" {
+		return "Hola, " + name
+	}
+
 	return englishHelloPrefix + name
 }
 
