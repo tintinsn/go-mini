@@ -21,6 +21,12 @@ func TestHello(t *testing.T) {
 		want := "สวัสดี, Jom"
 		assertCorrectMessage(t, got, want)
 	})
+
+	t.Run("in spanish", func(t *testing.T) {
+		got := Hello("Jom", "Spanish")
+		want := "Hola, Jom"
+		assertCorrectMessage(t, got, want)
+	})
 }
 
 func assertCorrectMessage(t testing.TB, got, want string) {

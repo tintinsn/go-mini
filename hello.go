@@ -15,7 +15,7 @@ func Hello(name string, language string) string {
 		return thaiHelloPrefix + name
 	}
 
-	if language == "Spainsh" {
+	if language == "Spanish" {
 		return spanishHelloPrefix + name
 	}
 
