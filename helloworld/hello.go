@@ -1,6 +1,8 @@
 package main
 
-import "fmt"
+import (
+	"fmt"
+)
 
 const thai = "Thai"
 const spanish = "Spanish"
@@ -14,15 +16,20 @@ func Hello(name string, language string) string {
 		name = "World"
 	}
 
-	if language == thai {
-		return thaiHelloPrefix + name
-	}
+	return greetingPrefix(language) + name
+}
 
-	if language == spanish {
-		return spanishHelloPrefix + name
-	}
+func greetingPrefix(language string) (prefix string) {
 
-	return englishHelloPrefix + name
+	switch language {
+	case thai:
+		prefix = thaiHelloPrefix
+	case spanish:
+		prefix = spanishHelloPrefix
+	default:
+		prefix = englishHelloPrefix
+	}
+	return
 }
 
 func main() {
