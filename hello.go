@@ -3,6 +3,8 @@ package main
 import "fmt"
 
 const englishHelloPrefix = "Hello, "
+const thaiHelloPrefix = "สวัสดี, "
+const spanishHelloPrefix = "Hola, "
 
 func Hello(name string, language string) string {
 	if name == "" {
@@ -10,11 +12,11 @@ func Hello(name string, language string) string {
 	}
 
 	if language == "Thai" {
-		return "สวัสดี, " + name
+		return thaiHelloPrefix + name
 	}
 
 	if language == "Spainsh" {
-		return "Hola, " + name
+		return spanishHelloPrefix + name
 	}
 
 	return englishHelloPrefix + name
