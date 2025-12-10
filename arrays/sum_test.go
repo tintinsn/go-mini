@@ -1,0 +1,14 @@
+package main
+
+import "testing"
+
+func TestSum(t *testing.T) {
+	numbers := [5]int{1, 2, 3, 4, 6}
+
+	got := Sum(numbers)
+	want := 16
+
+	if got != want {
+		t.Errorf("got %d but want %d given, %v", got, want, numbers)
+	}
+}
