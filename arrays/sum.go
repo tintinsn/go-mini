@@ -8,3 +8,13 @@ func Sum(numbers []int) int {
 	}
 	return sum
 }
+
+func SumAll(numberToSum ...[]int) []int {
+	lengthOfNumbers := len(numberToSum)
+	sums := make([]int, lengthOfNumbers)
+
+	for i, numbers := range numberToSum {
+		sums[i] = Sum(numbers)
+	}
+	return sums
+}
