@@ -9,10 +9,13 @@ func Sum(numbers []int) int {
 	return sum
 }
 
-func SumAll(numberToSum ...[]int) []int {
+// Sum calculates the totals of the tails of each slice.
+func SumAllTails(numberToSum ...[]int) []int {
 	var sums []int
-	for _, numbers := range numberToSum {
-		sums = append(sums, Sum(numbers))
+	for _, number := range numberToSum {
+		tail := number[1:]
+		sums = append(sums, Sum(tail))
 	}
+
 	return sums
 }
