@@ -20,5 +20,13 @@ func TestCountWordOccurrences(t *testing.T) {
 			t.Errorf("want %d but got %d", want, got)
 		}
 	})
-}
 
+	t.Run("with empty slice", func(t *testing.T) {
+		got := CountWordOccurrences([]string{}, "the")
+		want := 0
+
+		if got != want {
+			t.Errorf("want %d but got %d", want, got)
+		}
+	})
+}
