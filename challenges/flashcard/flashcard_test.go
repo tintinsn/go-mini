@@ -1,6 +1,9 @@
 package flashcard
 
-import "testing"
+import (
+	"slices"
+	"testing"
+)
 
 func TestFlashcard(t *testing.T) {
 	t.Run("create deck", func(t *testing.T) {
@@ -9,6 +12,24 @@ func TestFlashcard(t *testing.T) {
 
 		if cap(got) != want {
 			t.Errorf("want %d cap but got %d cap", want, cap(got))
+		}
+	})
+
+	t.Run("Add card to deck", func(t *testing.T) {
+		got := AddCard([]string{}, "eloquent")
+		want := []string{"eloquent"}
+
+		if !slices.Equal(got, want) {
+			t.Errorf("want %v but got %v", want, got)
+		}
+	})
+
+	t.Run("Duplicate check", func(t *testing.T) {
+		got := AddCard([]string{"eloquent"}, "eloquent")
+		want := []string{"eloquent"}
+
+		if !slices.Equal(got, want) {
+			t.Errorf("want %v but got %v", want, got)
 		}
 	})
 }
