@@ -3,7 +3,7 @@ package flashcard
 import "slices"
 
 func CreateDeck(capacity int) []string {
-	deck := make([]string, capacity)
+	deck := make([]string, 0,capacity)
 	return deck
 }
 
