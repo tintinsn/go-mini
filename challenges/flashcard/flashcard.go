@@ -1,6 +1,9 @@
 package flashcard
 
-import "slices"
+import (
+	"math/rand"
+	"slices"
+)
 
 func CreateDeck(capacity int) []string {
 	deck := make([]string, 0, capacity)
@@ -21,4 +24,16 @@ func RemoveCard(deck []string, word string) []string {
 		}
 	}
 	return deck
+}
+
+func GetRandomSubset(deck []string, n int) []string {
+	var result []string
+
+	for len(result) < n {
+		rand := rand.Intn(len(deck))
+		if !slices.Contains(result, deck[rand]) {
+			result = append(result, deck[rand])
+		}
+	}
+	return result
 }

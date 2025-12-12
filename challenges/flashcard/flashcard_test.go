@@ -41,4 +41,13 @@ func TestFlashcard(t *testing.T) {
 			t.Errorf("want %v but got %v", want, got)
 		}
 	})
+
+	t.Run("Random card for quiz", func(t *testing.T) {
+		got := GetRandomSubset([]string{"eloquent", "pragmatic", "meticulous"}, 2)
+		want := []string{"pragmatic", "meticulous"}
+
+		if !slices.Equal(got, want) {
+			t.Errorf("want %v but got %v", want, got)
+		}
+	})
 }
