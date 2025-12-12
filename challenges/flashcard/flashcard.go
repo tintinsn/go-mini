@@ -26,13 +26,14 @@ func RemoveCard(deck []string, word string) []string {
 	return deck
 }
 
+// GetRandomSubset returns n unique random cards from the given deck.
 func GetRandomSubset(deck []string, n int) []string {
 	var result []string
 
 	for len(result) < n {
-		rand := rand.Intn(len(deck))
-		if !slices.Contains(result, deck[rand]) {
-			result = append(result, deck[rand])
+		i := rand.Intn(len(deck))
+		if !slices.Contains(result, deck[i]) {
+			result = append(result, deck[i])
 		}
 	}
 	return result
