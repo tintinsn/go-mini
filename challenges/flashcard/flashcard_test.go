@@ -32,4 +32,13 @@ func TestFlashcard(t *testing.T) {
 			t.Errorf("want %v but got %v", want, got)
 		}
 	})
+
+	t.Run("Delete card", func(t *testing.T) {
+		got := RemoveCard([]string{"pragmatic", "meticulous"}, "eloquent")
+		want := []string{"pragmatic", "meticulous"}
+
+		if !slices.Equal(got, want) {
+			t.Errorf("want %v but got %v", want, got)
+		}
+	})
 }
